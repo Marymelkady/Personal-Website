@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mariem Elkady — Portfolio</title>
+<style>
+:root{--bg:#f6f5f0;--ink:#202124;--muted:#686b70;--green:#6aaa64;--yellow:#c9b458;--gray:#787c7e;--tile:#d3d6da;--line:#d8d8d2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));background:rgba(246,245,240,.94);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.11em;font-size:15px}.brand span{color:var(--green)}
+nav{display:flex;gap:23px}nav a{font-size:13px;color:#555;text-decoration:none}nav a:hover{color:var(--green)}
+main{max-width:1120px;margin:auto;padding:48px 24px 80px}
+.intro{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center;margin-bottom:35px}
+.kicker{font-size:11px;letter-spacing:.18em;font-weight:700;color:#777;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.03;margin:12px 0 13px}
+h1 em{font-style:normal;color:var(--green)}
+.intro p{font-size:17px;color:#555;max-width:650px;line-height:1.55;margin:0}
+.photo-placeholder{width:190px;height:190px;border-radius:50%;border:8px solid white;outline:1px solid var(--line);background:linear-gradient(145deg,#e6e8e1,#cfd5cb);display:flex;align-items:center;justify-content:center;text-align:center;color:#646a61;font-size:12px;box-shadow:0 4px 20px #0000000b;margin:auto;overflow:hidden}
+.photo-placeholder img{width:100%;height:100%;object-fit:cover}
+.game-shell{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px 28px 26px;box-shadow:0 8px 28px #00000008}
+.game-title{text-align:center;font-weight:800;letter-spacing:.18em;font-size:21px;margin-bottom:5px}
+.game-sub{text-align:center;color:#777;font-size:13px;margin-bottom:20px}
+.board{display:grid;gap:6px;max-width:410px;margin:0 auto 18px}
+.row{display:flex;justify-content:center;gap:6px}
+.tile{width:46px;height:46px;border:2px solid var(--tile);display:grid;place-items:center;font-weight:800;font-size:21px;text-transform:uppercase;color:#333}
+.tile.green{background:var(--green);border-color:var(--green);color:#fff}
+.tile.yellow{background:var(--yellow);border-color:var(--yellow);color:#fff}
+.tile.gray{background:var(--gray);border-color:var(--gray);color:#fff}
+.tile.empty{background:#fff}
+.prompt{text-align:center;font-size:14px;color:#555;margin:14px 0 11px}
+.guessline{display:flex;gap:8px;max-width:410px;margin:0 auto 12px}
+.guessline input{min-width:0;flex:1;border:2px solid var(--tile);border-radius:4px;padding:11px 12px;font-size:14px;outline:none}
+.guessline input:focus{border-color:var(--green)}
+.guessline button,.browse{border:0;background:#252525;color:white;font-weight:700;padding:0 17px;border-radius:4px;cursor:pointer}
+.guessline button:hover,.browse:hover{background:var(--green)}
+.hint{text-align:center;color:#888;font-size:11px;margin-bottom:16px}
+.keyboard{max-width:460px;margin:0 auto;display:grid;gap:6px}
+.keyrow{display:flex;justify-content:center;gap:5px}
+.key{height:39px;min-width:30px;padding:0 9px;border:0;border-radius:4px;background:#d3d6da;color:#252525;font-size:12px;font-weight:700;cursor:pointer}
+.key.wide{min-width:62px}.key:hover{filter:brightness(.95)}
+.categories{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:21px auto 0;max-width:570px}
+.category{border:1px solid #d6d8d2;background:#f8f8f5;border-radius:5px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;color:#454943}
+.category:hover,.category.active{background:#e7f0e4;border-color:var(--green);color:#355d34}
+.browse-wrap{text-align:center;margin-top:18px}
+.browse{padding:11px 18px;border-radius:5px}
+.results{max-width:920px;margin:45px auto 0;scroll-margin-top:90px}
+.result-head{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.result-head h2{font-size:22px;margin:0;letter-spacing:-.03em}
+.result-head span{font-size:11px;color:#777}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{font-size:16px;margin:0 0 7px}
+.card .meta{font-size:11px;font-weight:700;letter-spacing:.04em;color:#6a9b62;text-transform:uppercase}
+.card p{font-size:13px;line-height:1.55;color:#555;margin:10px 0 0}
+.empty{grid-column:1/-1;color:#777;padding:25px;text-align:center}
+.maker{max-width:920px;margin:42px auto 0;scroll-margin-top:90px}
+.maker h2{font-size:22px;margin:0 0 8px}.maker p{color:#666;font-size:14px;margin:0 0 14px}
+video{width:100%;max-height:520px;background:#111;border-radius:8px}
+footer{max-width:920px;margin:42px auto 0;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#777;font-size:12px}
+footer a{color:#4f8550;text-decoration:none;margin-left:13px}
+@media(max-width:700px){header{height:auto;min-height:62px;padding:14px 18px;align-items:flex-start;gap:10px;flex-direction:column}nav{gap:14px;flex-wrap:wrap}.intro{grid-template-columns:1fr;gap:20px}.photo-placeholder{width:130px;height:130px;grid-row:1}.game-shell{padding:20px 12px}.tile{width:38px;height:38px;font-size:18px}.key{min-width:25px;padding:0 6px;height:36px}.cards{grid-template-columns:1fr}main{padding:30px 15px 55px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#" style="text-decoration:none;color:inherit">MARIEM <span>ELKADY</span></a>
+<nav><a href="#explore">Explore</a><a href="#work">Portfolio</a><a href="#maker">Maker reel</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="kicker">Bioengineering · Computer Science · Research</div>
+<h1>Hey, I'm Mariem.<br><em>Welcome to my portfolio.</em></h1>
+<p>A little Wordle-inspired way to explore what I build, research, and care about. Take a guess, pick a topic, or skip straight to everything. No wrong answers, and nothing is locked.</p></div>
+<div class="photo-placeholder" aria-label="Profile photo placeholder">Your photo goes here<br>📸</div>
+</section>
+
+<section class="game-shell" id="explore">
+<div class="game-title">LET'S EXPLORE</div>
+<div class="game-sub">Guess a topic. Discover the work behind it.</div>
+<div class="board" id="board" aria-label="Wordle-style category board">
+<div class="row"><div class="tile green">R</div><div class="tile green">E</div><div class="tile green">S</div><div class="tile green">E</div><div class="tile green">A</div></div>
+<div class="row"><div class="tile yellow">B</div><div class="tile yellow">I</div><div class="tile yellow">O</div><div class="tile yellow">L</div><div class="tile yellow">O</div><div class="tile yellow">G</div><div class="tile yellow">Y</div></div>
+<div class="row"><div class="tile gray">C</div><div class="tile gray">O</div><div class="tile gray">D</div><div class="tile gray">E</div></div>
+</div>
+<div class="prompt">What are you curious about?</div>
+<div class="guessline"><input id="guess" list="topics" placeholder="Try: biology, coding, research..." autocomplete="off"><datalist id="topics"><option>Computer Science</option><option>Biology</option><option>Research</option><option>Engineering</option><option>Leadership</option><option>Programs</option></datalist><button id="go">GUESS</button></div>
+<div class="hint">You don't need to guess correctly. Pick a category below or browse everything.</div>
+<div class="keyboard" aria-label="On-screen keyboard">
+<div class="keyrow"><button class="key">Q</button><button class="key">W</button><button class="key">E</button><button class="key">R</button><button class="key">T</button><button class="key">Y</button><button class="key">U</button><button class="key">I</button><button class="key">O</button><button class="key">P</button></div>
+<div class="keyrow"><button class="key">A</button><button class="key">S</button><button class="key">D</button><button class="key">F</button><button class="key">G</button><button class="key">H</button><button class="key">J</button><button class="key">K</button><button class="key">L</button></div>
+<div class="keyrow"><button class="key wide" id="enterKey">ENTER</button><button class="key">Z</button><button class="key">X</button><button class="key">C</button><button class="key">V</button><button class="key">B</button><button class="key">N</button><button class="key">M</button><button class="key wide" id="backKey">⌫</button></div>
+</div>
+<div class="categories">
+<button class="category" data-cat="Computer Science">COMPUTER SCIENCE</button><button class="category" data-cat="Biology">BIOLOGY</button><button class="category" data-cat="Research">RESEARCH</button><button class="category" data-cat="Engineering">ENGINEERING</button><button class="category" data-cat="Leadership">LEADERSHIP</button><button class="category" data-cat="Programs">PROGRAMS</button>
+</div>
+<div class="browse-wrap"><button class="browse" id="all">SKIP — SHOW ME EVERYTHING ↗</button></div>
+</section>
+
+<section class="results" id="work"><div class="result-head"><h2 id="heading">A little bit of everything</h2><span id="count"></span></div><div class="cards" id="cards"></div></section>
+<section class="maker" id="maker"><h2>From the maker portfolio</h2><p>A peek at projects, prototypes, and the process behind them.</p><video controls preload="metadata"><source src="maker_protofolio.mp4" type="video/mp4">Your browser does not support embedded video.</video></section>
+<footer id="contact"><span>© 2026 Mariem Elkady</span><span><a href="mailto:mariemmohamed200713@gmail.com">Email</a><a href="https://www.linkedin.com/in/mariem-el-kady-253b32233">LinkedIn</a><a href="https://github.com/Marymelkady">GitHub</a></span></footer>
+</main>
+<script>
+const items=[
+["Computational medicine: MR robustness","Wolfram Institute · Research Assistant · Aug 2026–Present",["Research","Biology","Computer Science"],"Developing a Wolfram Language simulation to study how Mendelian-randomization assumption violations interact with study-design factors such as sample size, instrument strength, and genetic-variant count."],
+["Assistive devices & accessible computing","Penn ADAPT Lab · Engineer · Aug 2026–Present",["Engineering","Computer Science"],"Collaborating on user-centered assistive-technology projects, translating accessibility needs into practical designs for accessible computer input and positioning support."],
+["Penn Women in Computer Science","Engineer · Advocacy Committee · Aug 2026–Present",["Computer Science","Leadership"],"Reviewing beginner-friendly, hands-on computing projects and contributing to initiatives supporting access and inclusion in computer science."],
+["Nightingale — panic-attack regulation","ISEF 2025 · 2nd Place Grand Award",["Research","Engineering","Biology","Computer Science"],"A wearable and audio-based system exploring panic-attack symptom detection and regulation, supported by a mobile app for therapy sessions, assessments, and doctor communication."],
+["Computational biology research","ISEF finalist · Independent research",["Biology","Research","Computer Science"],"Computational research related to DNA sequencing and protein–ligand binding, including investigation of a mutation's effect on huperzine A binding to acetylcholinesterase."],
+["EgyGene","Founder · Bioinformatics education initiative",["Leadership","Biology"],"Founded an initiative expanding access to bioinformatics and bioengineering education in Egypt and MENA. Its online pilot reached capacity within days and supported 30+ completions and student research outputs."],
+["Mirai","Founder / Lead · Student technology initiative",["Leadership","Computer Science","Engineering"],"Helped students turn ideas into practical technology applications, supporting approximately 10 projects with support from the Egypt AI and IoT Challenge."],
+["Software engineering projects","Freelance · Independent projects",["Computer Science","Engineering"],"Built a wildlife-detection system for camps in Qatar using computational sensing and developed interactive educational games focused on healthy nutrition."],
+["Cellular automata & evolutionary dynamics","Wolfram Research · Emerging Leaders · 2025–2026",["Research","Computer Science","Biology"],"Modeled genomic horizontal expansion using cellular automata, co-authored work on evolutionary dynamics in complex systems, and mentored students in computational modeling."],
+["Westlake computational mathematics","Westlake University · 2025",["Programs","Research"],"Studied linear programming, mathematical analysis, and set theory in a program in Hangzhou, China."],
+["TechGirls Fellowship","U.S. Department of State · 2024–2025",["Programs","Leadership","Engineering"],"Selected for an international STEM exchange and completed experiences in product design and policy research."],
+["LEAF Fellowship — Power, Policy, and Progress","Effective Altruism · 2026",["Programs","Research"],"Researched AI development trends and their effects on countries that consume AI technologies."],
+["Selected publications","Computational biology & medicine",["Research","Biology"],"Research writing on huperzine A binding to acetylcholinesterase, DNA sequencing techniques, neural mechanisms of schizophrenia, and sleep-wave simulation for panic-attack treatment."],
+["Wolfram Middle School Camp","Mentor · Jul 2026",["Leadership","Programs","Computer Science"],"Mentored students in computational thinking and cellular automata."]
+];
+const cards=document.getElementById('cards'),heading=document.getElementById('heading'),count=document.getElementById('count'),guess=document.getElementById('guess');
+function render(cat=''){let filtered=cat?items.filter(x=>x[2].includes(cat)):items;heading.textContent=cat?cat:'A little bit of everything';count.textContent=filtered.length+' '+(filtered.length===1?'RESULT':'RESULTS');cards.innerHTML=filtered.map(x=>`<article class="card"><div class="meta">${x[1]}</div><h3>${x[0]}</h3><p>${x[3]}</p></article>`).join('');document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));document.getElementById('work').scrollIntoView({behavior:'smooth',block:'start'});}
+function submitGuess(){let q=guess.value.trim().toLowerCase();if(!q)return;let match=['computer science','cs','coding','code','software'].includes(q)?'Computer Science':['biology','bio','computational biology'].includes(q)?'Biology':['research','lab','labs','medicine'].includes(q)?'Research':['engineering','build','maker','hardware'].includes(q)?'Engineering':['leadership','education','teaching','founder'].includes(q)?'Leadership':['programs','awards','fellowships'].includes(q)?'Programs':'';if(match)render(match);else{let found=items.filter(x=>(x.join(' ').toLowerCase()).includes(q));heading.textContent='Search: '+guess.value;count.textContent=found.length+' RESULTS';cards.innerHTML=found.length?found.map(x=>`<article class="card"><div class="meta">${x[1]}</div><h3>${x[0]}</h3><p>${x[3]}</p></article>`).join(''):'<div class="empty">No exact match — try a category below, or show everything.</div>';document.getElementById('work').scrollIntoView({behavior:'smooth'});}}
+document.getElementById('go').onclick=submitGuess;guess.addEventListener('keydown',e=>{if(e.key==='Enter')submitGuess()});
+document.querySelectorAll('.category').forEach(b=>b.onclick=()=>render(b.dataset.cat));
+document.getElementById('all').onclick=()=>{guess.value='';render('')};
+document.getElementById('enterKey').onclick=submitGuess;document.getElementById('backKey').onclick=()=>guess.value=guess.value.slice(0,-1);
+document.querySelectorAll('.key:not(.wide)').forEach(b=>b.onclick=()=>{guess.value+=b.textContent.toLowerCase();guess.focus()});
+render('');
+</script>
+</body></html>
